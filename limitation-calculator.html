@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitation Period Calculator | Y Kong, Wong &amp; Partners</title>
+<meta name="description" content="Indicative limitation period calculator for Peninsular Malaysia under the Limitation Act 1953 and the Public Authorities Protection Act 1948, from Y Kong, Wong &amp; Partners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@500;600;700&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#00123A;--gold:#E3B969;--ivory:#F9F7F3;--ink:#1E293B;--line:#E3DFD5;--muted:#4A5568;--red:#9B1C1C;--redbg:#FDECEC;--amber:#8A5A00;--amberbg:#FFF4DC;--green:#1F5F3A;--greenbg:#E8F4EC}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--ivory);color:var(--ink);font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+  h1,h2,h3,.display{font-family:"Afacad","Open Sans","Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 36px}
+  body.embed .wrap{padding:12px 12px 16px;max-width:100%}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,18,58,.05)}
+  .head{background:var(--navy);color:#fff;padding:26px 30px 24px;border-bottom:4px solid var(--gold)}
+  body.embed .head{padding:18px 22px 16px}
+  .eyebrow{color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
+  h1{margin:0;font-size:34px;line-height:1.2;font-weight:700;color:#fff}
+  .sub{margin:8px 0 0;color:#E6E9F0;font-size:16px}
+  .body{padding:26px 30px 30px}
+  body.embed .body{padding:18px 22px 22px}
+  .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px}
+  label,.lbl{display:block;font-weight:600;color:var(--navy);margin:0 0 6px;font-size:16px}
+  .field{margin:0 0 18px}
+  select,input[type=date]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #C9C3B6;border-radius:8px;padding:10px 12px;min-height:48px}
+  select:focus,input:focus{outline:3px solid rgba(227,185,105,.55);border-color:var(--gold)}
+  .hint{font-size:14px;line-height:1.6;color:var(--muted);margin:6px 0 0}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:8px;font:inherit;font-weight:600;font-size:16px;padding:10px 22px;min-height:48px;cursor:pointer}
+  .btn:hover{background:#0a2258}
+  .btn.secondary{background:#fff;color:var(--navy)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .result{background:var(--ivory);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:20px 22px;min-height:100%}
+  .result h2{margin:0 0 10px;font-size:22px;color:var(--navy);font-weight:700}
+  .primary-label{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+  .primary-date{font-family:"Afacad","Open Sans",sans-serif;font-size:38px;line-height:1.15;font-weight:700;color:var(--navy);margin:2px 0 10px}
+  .badge{display:inline-block;border-radius:999px;padding:3px 14px;font-weight:700;font-size:15px;line-height:1.6;margin:0 0 10px}
+  .badge.ok{background:var(--greenbg);color:var(--green);border:1px solid #B7DCC4}
+  .badge.soon{background:var(--amberbg);color:var(--amber);border:1px solid #EBCF8E}
+  .badge.barred{background:var(--redbg);color:var(--red);border:1px solid #F0B4B4}
+  .remain{margin:0 0 12px}
+  .cite{margin:0 0 12px;font-size:16px}
+  .cite strong{color:var(--navy)}
+  .note{background:#fff;border:1px solid #EBCF8E;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0 0;font-size:15px;line-height:1.6}
+  .note.err{border-color:#F0B4B4;border-left-color:var(--red);color:var(--red)}
+  .sec{margin:14px 0 0;display:grid;gap:10px}
+  .sec-item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+  .sec-item.governs{border-color:var(--gold);border-left:4px solid var(--gold);background:#FFFDF8}
+  .sec-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .sec-name{font-weight:700;color:var(--navy);font-size:16px}
+  .sec-date{font-family:"Afacad","Open Sans",sans-serif;font-weight:700;color:var(--navy);font-size:22px;line-height:1.2;white-space:nowrap}
+  .sec-meta{font-size:15px;line-height:1.55;color:var(--muted);margin-top:2px}
+  .sec-status{font-size:15px;font-weight:600;color:var(--ink)}
+  .sec-status.barred{color:var(--red)}
+  .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:0 7px;margin-left:6px;background:var(--gold);color:var(--navy);vertical-align:middle}
+  .rule{margin:18px 0 0;font-size:15px;line-height:1.65;color:var(--muted)}
+  .disclaimer{margin:22px 0 0;background:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.7}
+  .disclaimer strong{color:var(--navy)}
+  .foot{margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;gap:20px}
+    h1{font-size:28px}
+    .body,.head{padding-left:18px;padding-right:18px}
+    .primary-date{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <header class="head">
+      <p class="eyebrow">Y Kong, Wong &amp; Partners &middot; Legal Tools</p>
+      <h1>Limitation Period Calculator</h1>
+      <p class="sub">Indicative statutory limitation deadlines under Malaysian law, with the governing section cited.</p>
+    </header>
+    <div class="body">
+      <div class="grid">
+        <form id="limForm" novalidate autocomplete="off">
+          <div class="field">
+            <label for="category">Claim category</label>
+            <select id="category">
+              <option value="contract">Contract / Tort (general) &mdash; 6 years</option>
+              <option value="latent">Latent Damage in Negligence (non-personal injury) &mdash; 3 years from knowledge, 15-year longstop</option>
+              <option value="judgment">Enforcement of Judgment &mdash; 12 years; judgment interest arrears 6 years</option>
+              <option value="land">Recovery of Land &mdash; 12 years</option>
+              <option value="mortgage">Mortgage / Charge Principal &amp; Arrears &mdash; principal 12 years; interest &amp; rent arrears 6 years</option>
+              <option value="papa">Claims against Government / Public Authorities &mdash; 36 months</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="accrual" id="accrualLabel">Accrual date (date the cause of action accrued)</label>
+            <input type="date" id="accrual" value="2026-01-01">
+          </div>
+          <div class="field" id="knowledgeField" hidden>
+            <label for="knowledge">Knowledge / &ldquo;starting date&rdquo;</label>
+            <input type="date" id="knowledge" value="2026-01-01">
+            <p class="hint">The date on which the claimant first had the knowledge required for bringing an action for damages in respect of the relevant damage (s. 6A Limitation Act 1953).</p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn" id="calcBtn">Calculate</button>
+            <button type="button" class="btn secondary" id="resetBtn">Reset</button>
+          </div>
+          <p class="rule">Periods are counted in calendar years or months from the accrual date, excluding the day of the event (Interpretation Acts 1948 &amp; 1967, s. 54(1)(a)). For example, 1 January 2026 + 6 years = 1 January 2032.</p>
+        </form>
+
+        <section class="result" id="result" aria-live="polite">
+          <h2>Result</h2>
+          <div id="resultBody"></div>
+        </section>
+      </div>
+
+      <div class="disclaimer" id="disclaimer"><strong>Disclaimer:</strong> Peninsular Malaysia only (Sabah Limitation Ordinance [Cap. 72] and Sarawak Limitation Ordinance [Cap. 49] prescribe different periods; PAPA 1948 applies nationwide). Limitation may be extended or postponed by disability (ss. 24, 24A), written acknowledgement or part-payment (s. 26), or fraud, concealment, or mistake (s. 29). Shorter special statutory limits apply to specific claims (e.g., 60 days for unfair dismissal under s. 20(1A) Industrial Relations Act 1967; 3 months for judicial review leave under O. 53 r. 3(6) Rules of Court 2012). Indicative estimate only &mdash; not legal advice.</div>
+      <p class="foot">Y Kong, Wong &amp; Partners</p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- embed mode ---------- */
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("embed") === "1") document.body.classList.add("embed");
+
+  function broadcastHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+    try { window.parent.postMessage({ type: "ykw-legal-tool-height", tool: "limitation-calculator", height: h }, "*"); } catch (e) {}
+  }
+  window.addEventListener("load", broadcastHeight);
+  window.addEventListener("resize", broadcastHeight);
+  if (window.ResizeObserver) { new ResizeObserver(broadcastHeight).observe(document.body); }
+
+  /* ---------- date helpers (UTC arithmetic; no timezone drift) ---------- */
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var DAY_MS = 86400000;
+
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return t;
+  }
+  function parts(t) { var d = new Date(t); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() }; }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); }
+  /* Add calendar months, clamping month-end (31 Jan + 1 month = 28/29 Feb; 29 Feb + 12 months = 28 Feb). */
+  function addMonths(t, n) {
+    var p = parts(t);
+    var total = p.m + n;
+    var y = p.y + Math.floor(total / 12);
+    var m = ((total % 12) + 12) % 12;
+    var d = Math.min(p.d, daysInMonth(y, m));
+    return Date.UTC(y, m, d);
+  }
+  function addYears(t, n) { return addMonths(t, n * 12); }
+  function fmt(t) { var p = parts(t); return p.d + " " + MONTHS[p.m] + " " + p.y; }
+  function fmtLong(t) { return DAYS[new Date(t).getUTCDay()] + ", " + fmt(t); }
+  function isWeekend(t) { var w = new Date(t).getUTCDay(); return w === 0 || w === 6; }
+  function precedingWorkingDay(t) { var x = t; while (isWeekend(x)) x -= DAY_MS; return x; }
+  /* "Today" is the calendar date in Malaysia (Asia/Kuala_Lumpur), whatever the visitor's device timezone. */
+  function todayUTC() {
+    try {
+      var s = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      var t = parseISO(s);
+      if (t !== null) return t;
+    } catch (e) {}
+    var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function diffDays(a, b) { return Math.round((b - a) / DAY_MS); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* Whole calendar months + remaining days between two dates (a <= b). */
+  function monthsAndDays(a, b) {
+    var months = 0;
+    while (addMonths(a, months + 1) <= b) months++;
+    var days = diffDays(addMonths(a, months), b);
+    return { months: months, days: days };
+  }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function spanText(md) {
+    var out = [];
+    var yrs = Math.floor(md.months / 12), mos = md.months % 12;
+    if (yrs) out.push(plural(yrs, "year"));
+    if (mos) out.push(plural(mos, "month"));
+    if (md.days || !out.length) out.push(plural(md.days, "day"));
+    return out.join(", ");
+  }
+
+  /* ---------- regimes ---------- */
+  var ACT = "Limitation Act 1953 [Act 254]";
+  var REGIMES = {
+    contract: {
+      accrualLabel: "Accrual date (date the cause of action accrued)",
+      primary: function (a) { return { t: addYears(a, 6), label: "6 years from accrual" }; },
+      cite: "s. 6(1)(a) " + ACT,
+      secondary: []
+    },
+    latent: {
+      accrualLabel: "Accrual date (date the damage occurred)",
+      primary: null,
+      cite: "s. 6A(1)\u2013(3) " + ACT,
+      secondary: []
+    },
+    judgment: {
+      accrualLabel: "Date the judgment became enforceable",
+      primary: function (a) { return { t: addYears(a, 12), label: "12 years from the date the judgment became enforceable" }; },
+      cite: "s. 6(3) " + ACT,
+      secondary: [
+        { label: "Arrears of judgment interest", period: "6 years from the date the interest became due", cite: "s. 6(3) " + ACT, calc: function (a) { return addYears(a, 6); } }
+      ]
+    },
+    land: {
+      accrualLabel: "Accrual date (date the right of action accrued)",
+      primary: function (a) { return { t: addYears(a, 12), label: "12 years from accrual" }; },
+      cite: "s. 9(1) " + ACT,
+      secondary: []
+    },
+    mortgage: {
+      accrualLabel: "Accrual date (date the right to receive the money accrued)",
+      primary: function (a) { return { t: addYears(a, 12), label: "12 years \u2014 principal secured by the mortgage or charge" }; },
+      cite: "s. 21(1) " + ACT,
+      secondary: [
+        { label: "Mortgage / charge interest arrears", period: "6 years", cite: "s. 21(5) " + ACT, calc: function (a) { return addYears(a, 6); } },
+        { label: "Rent arrears", period: "6 years", cite: "s. 20 " + ACT, calc: function (a) { return addYears(a, 6); } }
+      ]
+    },
+    papa: {
+      accrualLabel: "Accrual date (date the act, neglect or default took place)",
+      primary: function (a) { return { t: addMonths(a, 36), label: "36 months from accrual" }; },
+      cite: "s. 2(a) Public Authorities Protection Act 1948 [Act 198]",
+      secondary: []
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var catEl = $("category"), accEl = $("accrual"), knEl = $("knowledge");
+
+  function weekendNote(t, what) {
+    if (!isWeekend(t)) return "";
+    var day = DAYS[new Date(t).getUTCDay()];
+    var prev = precedingWorkingDay(t);
+    return '<div class="note"><strong>Weekend deadline:</strong> ' + esc(what) + ' (' + esc(fmt(t)) + ') falls on a ' + day +
+      '. Court offices are closed on weekends, so the filing should be made on the preceding working day, <strong>' + esc(fmtLong(prev)) +
+      '</strong>, subject to any applicable public holiday.</div>';
+  }
+
+  function statusFor(deadline, today) {
+    if (deadline < today) {
+      var md = monthsAndDays(deadline, today);
+      return { cls: "barred", badge: "Time-Barred", text: "The statutory deadline passed " + spanText(md) + " ago (" + plural(diffDays(deadline, today), "day") + ")." };
+    }
+    if (deadline === today) {
+      return { cls: "soon", badge: "Deadline Today", text: "The statutory deadline is today, " + fmt(today) + "." };
+    }
+    var left = monthsAndDays(today, deadline);
+    var d = diffDays(today, deadline);
+    return { cls: d <= 90 ? "soon" : "ok", badge: d <= 90 ? "Deadline Approaching" : "Within Time", text: plural(d, "day") + " remaining (" + spanText(left) + "), counted from today, " + fmt(today) + "." };
+  }
+
+  function secondaryTable(rows, today, primary) {
+    if (!rows.length) return "";
+    var h = '<div class="sec">';
+    rows.forEach(function (r) {
+      var barred = r.t < today;
+      var st = barred ? "Time-Barred" : (r.t === today ? "Deadline today" : plural(diffDays(today, r.t), "day") + " remaining");
+      h += '<div class="sec-item' + (r.governs ? ' governs' : '') + '">' +
+        '<div class="sec-top"><span class="sec-name">' + esc(r.label) + (r.governs ? '<span class="tag">GOVERNS</span>' : '') + '</span>' +
+        '<span class="sec-date">' + esc(fmt(r.t)) + '</span></div>' +
+        '<div class="sec-meta">' + esc(r.period) + ' &middot; ' + esc(r.cite) + ' &middot; ' + DAYS[new Date(r.t).getUTCDay()] +
+        ' &middot; <span class="sec-status' + (barred ? ' barred' : '') + '">' + esc(st) + '</span></div></div>';
+    });
+    h += "</div>";
+    var seen = {};
+    seen[primary] = true;
+    rows.forEach(function (r) {
+      if (seen[r.t]) return;
+      seen[r.t] = true;
+      h += weekendNote(r.t, r.label);
+    });
+    return h;
+  }
+
+  function calculate() {
+    var cat = catEl.value;
+    var reg = REGIMES[cat] || REGIMES.contract;
+    $("knowledgeField").hidden = cat !== "latent";
+    $("accrualLabel").textContent = reg.accrualLabel;
+
+    var out = $("resultBody");
+    var a = parseISO(accEl.value);
+    if (a === null) { out.innerHTML = '<div class="note err">Please enter a valid accrual date.</div>'; broadcastHeight(); return; }
+    var today = todayUTC();
+    var primary, primaryLabel, rows = [], extra = "";
+
+    if (cat === "latent") {
+      var k = parseISO(knEl.value);
+      if (k === null) { out.innerHTML = '<div class="note err">Please enter the knowledge / &ldquo;starting date&rdquo;.</div>'; broadcastHeight(); return; }
+      var k3 = addYears(k, 3), ls = addYears(a, 15);
+      var longstopGoverns = ls <= k3;
+      primary = longstopGoverns ? ls : k3;
+      primaryLabel = longstopGoverns ? "15-year longstop governs (accrual + 15 years)" : "Knowledge + 3 years governs";
+      if (k < a) extra = '<div class="note">The knowledge date entered is earlier than the accrual date. Please check both dates.</div>';
+      rows = [
+        { label: "Knowledge + 3 years", period: "3 years from the starting date", cite: "s. 6A(1) " + ACT, t: k3, governs: !longstopGoverns || ls === k3 },
+        { label: "15-year longstop (Accrual + 15 years)", period: "15 years from the accrual date", cite: "s. 6A(3) " + ACT, t: ls, governs: longstopGoverns }
+      ];
+      if (ls === k3) primaryLabel = "Knowledge + 3 years and the 15-year longstop fall on the same date";
+    } else {
+      var p = reg.primary(a);
+      primary = p.t;
+      primaryLabel = p.label;
+      rows = reg.secondary.map(function (s) { return { label: s.label, period: s.period, cite: s.cite, t: s.calc(a) }; });
+    }
+
+    var st = statusFor(primary, today);
+    var html = '<p class="primary-label">Statutory deadline</p>' +
+      '<div class="primary-date" id="primaryDate">' + esc(fmt(primary)) + '</div>' +
+      '<div><span class="badge ' + st.cls + '" id="statusBadge">' + esc(st.badge) + '</span></div>' +
+      '<p class="remain" id="remainText">' + esc(st.text) + '</p>' +
+      '<p class="cite"><strong>' + esc(primaryLabel) + '.</strong><br>Statutory basis: <strong>' + esc(reg.cite) + '</strong></p>' +
+      extra + weekendNote(primary, "The statutory deadline");
+    if (cat === "judgment") {
+      html += '<p class="hint">The 6-year cap on arrears of judgment interest runs from the date on which the interest became due. It is shown below from the enforceable date entered.</p>';
+    }
+    if (cat === "mortgage") {
+      html += '<p class="hint">The arrears periods below are shown from the accrual date entered; each runs from the date the relevant interest or rent became due.</p>';
+    }
+    html += secondaryTable(rows, today, primary);
+    out.innerHTML = html;
+    broadcastHeight();
+  }
+
+  $("limForm").addEventListener("submit", function (e) { e.preventDefault(); calculate(); });
+  [catEl, accEl, knEl].forEach(function (el) { el.addEventListener("change", calculate); el.addEventListener("input", calculate); });
+  $("resetBtn").addEventListener("click", function () {
+    catEl.value = "contract"; accEl.value = "2026-01-01"; knEl.value = "2026-01-01"; calculate();
+  });
+
+  /* Optional URL presets: ?cat=latent&accrual=2015-01-01&knowledge=2029-01-01 */
+  if (params.get("cat") && REGIMES[params.get("cat")]) catEl.value = params.get("cat");
+  if (parseISO(params.get("accrual")) !== null) accEl.value = params.get("accrual");
+  if (parseISO(params.get("knowledge")) !== null) knEl.value = params.get("knowledge");
+
+  calculate();
+
+  /* Exposed for automated verification */
+  window.YKWLimitation = { addYears: addYears, addMonths: addMonths, parseISO: parseISO, calculate: calculate };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Judgment &amp; Post-Judgment Interest Calculator | Y Kong, Wong &amp; Partners</title>
+<meta name="description" content="Indicative simple interest calculator (Actual/365) for pre-judgment and post-judgment interest in Malaysia, from Y Kong, Wong &amp; Partners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@500;600;700&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#00123A;--gold:#E3B969;--ivory:#F9F7F3;--ink:#1E293B;--line:#E3DFD5;--muted:#4A5568;--red:#9B1C1C}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--ivory);color:var(--ink);font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+  h1,h2,h3{font-family:"Afacad","Open Sans","Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 36px}
+  body.embed .wrap{padding:12px 12px 16px;max-width:100%}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,18,58,.05)}
+  .head{background:var(--navy);color:#fff;padding:26px 30px 24px;border-bottom:4px solid var(--gold)}
+  body.embed .head{padding:18px 22px 16px}
+  .eyebrow{color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
+  h1{margin:0;font-size:34px;line-height:1.2;font-weight:700;color:#fff}
+  .sub{margin:8px 0 0;color:#E6E9F0;font-size:16px}
+  .body{padding:26px 30px 30px}
+  body.embed .body{padding:18px 22px 22px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:6px;background:var(--ivory);border:1px solid var(--line);border-radius:10px}
+  .tabs label{flex:1 1 160px;margin:0;cursor:pointer;position:relative}
+  .tabs input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .tabs span{display:block;text-align:center;padding:9px 12px;border-radius:8px;font-weight:600;color:var(--navy);border:1.5px solid transparent;min-height:46px}
+  .tabs input:checked + span{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+  .tabs input:focus-visible + span{outline:3px solid rgba(227,185,105,.7)}
+  .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px}
+  label.lbl,.lbl{display:block;font-weight:600;color:var(--navy);margin:0 0 6px;font-size:16px}
+  .field{margin:0 0 18px}
+  input[type=text],input[type=date],input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #C9C3B6;border-radius:8px;padding:10px 12px;min-height:48px}
+  input:focus{outline:3px solid rgba(227,185,105,.55);border-color:var(--gold)}
+  .money{position:relative}
+  .money .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--navy);pointer-events:none}
+  .money input{padding-left:46px}
+  .pct{position:relative}
+  .pct .suf{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--navy);pointer-events:none}
+  .pct input{padding-right:60px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hint{font-size:14px;line-height:1.6;color:var(--muted);margin:6px 0 0}
+  fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px 8px;margin:0 0 18px;background:var(--ivory)}
+  legend{font-weight:600;color:var(--navy);padding:0 6px}
+  .radio{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;font-weight:400;color:var(--ink);cursor:pointer}
+  .radio input{margin-top:7px;width:18px;height:18px;accent-color:#00123A;flex:none}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:8px;font:inherit;font-weight:600;font-size:16px;padding:10px 22px;min-height:48px;cursor:pointer}
+  .btn:hover{background:#0a2258}
+  .btn.secondary{background:#fff;color:var(--navy)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .result{background:var(--ivory);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:20px 22px}
+  .result h2{margin:0 0 10px;font-size:22px;color:var(--navy);font-weight:700}
+  .primary-label{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+  .total{font-family:"Afacad","Open Sans",sans-serif;font-size:38px;line-height:1.15;font-weight:700;color:var(--navy);margin:2px 0 12px}
+  table.out{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  table.out th,table.out td{padding:9px 12px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5;vertical-align:top}
+  table.out th{text-align:left;font-weight:600;color:var(--navy);width:46%}
+  table.out td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.out tr.emph th,table.out tr.emph td{background:#FBF6EA;font-weight:700}
+  table.out tr:last-child th,table.out tr:last-child td{border-bottom:0}
+  table.out small{display:block;font-weight:400;color:var(--muted);font-size:14px;line-height:1.5}
+  .cite{margin:12px 0 0;font-size:15px;line-height:1.65}
+  .cite strong{color:var(--navy)}
+  .note{background:#fff;border:1px solid #EBCF8E;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0 0;font-size:15px;line-height:1.6}
+  .note.err{border-color:#F0B4B4;border-left-color:var(--red);color:var(--red)}
+  .note.err ul{margin:4px 0 0;padding-left:20px}
+  .formula{margin:18px 0 0;font-size:15px;line-height:1.65;color:var(--muted)}
+  .disclaimer{margin:22px 0 0;background:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.7}
+  .disclaimer strong{color:var(--navy)}
+  .foot{margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;gap:20px}
+    h1{font-size:28px}
+    .body,.head{padding-left:18px;padding-right:18px}
+    .total{font-size:32px}
+    table.out th,table.out td{padding:8px 9px}
+    table.out td{white-space:normal}
+  }
+  @media (max-width:420px){ .two{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <header class="head">
+      <p class="eyebrow">Y Kong, Wong &amp; Partners &middot; Legal Tools</p>
+      <h1>Pre-Judgment &amp; Post-Judgment Interest Calculator</h1>
+      <p class="sub">Indicative simple interest on an Actual/365 basis for Malaysian civil claims and judgments.</p>
+    </header>
+    <div class="body">
+      <form id="intForm" novalidate autocomplete="off">
+        <div class="tabs" role="radiogroup" aria-label="Calculation mode">
+          <label><input type="radio" name="mode" value="pre" checked><span>Pre-Judgment</span></label>
+          <label><input type="radio" name="mode" value="post"><span>Post-Judgment</span></label>
+          <label><input type="radio" name="mode" value="combined"><span>Combined (Pre + Post)</span></label>
+        </div>
+
+        <div class="grid">
+          <div>
+            <div class="field">
+              <label class="lbl" for="principal">Principal sum (RM)</label>
+              <div class="money"><span class="pre">RM</span><input type="text" id="principal" inputmode="decimal" value="100,000.00"></div>
+            </div>
+
+            <div class="two" id="simpleDates">
+              <div class="field">
+                <label class="lbl" for="startDate" id="startLabel">Start date</label>
+                <input type="date" id="startDate" value="2025-01-01">
+              </div>
+              <div class="field">
+                <label class="lbl" for="endDate" id="endLabel">End date</label>
+                <input type="date" id="endDate" value="2026-01-01">
+              </div>
+            </div>
+
+            <div id="combinedDates" hidden>
+              <div class="field">
+                <label class="lbl" for="accrualDate">Accrual / Writ date</label>
+                <input type="date" id="accrualDate" value="2025-01-01">
+              </div>
+              <div class="field">
+                <label class="lbl" for="judgmentDate">Judgment date</label>
+                <input type="date" id="judgmentDate" value="2026-01-01">
+              </div>
+              <div class="field">
+                <label class="lbl" for="satisfactionDate">Satisfaction / Calculation date</label>
+                <input type="date" id="satisfactionDate" value="2026-07-01">
+              </div>
+            </div>
+
+            <div class="field" id="singleRateField">
+              <label class="lbl" for="rate">Interest rate (% p.a.)</label>
+              <div class="pct"><input type="text" id="rate" inputmode="decimal" value="5.00"><span class="suf">% p.a.</span></div>
+              <p class="hint">Default 5.00% p.a. statutory rate; edit if a contractual rate was agreed.</p>
+            </div>
+
+            <div class="two" id="combinedRateFields" hidden>
+              <div class="field">
+                <label class="lbl" for="preRate">Pre-judgment rate (% p.a.)</label>
+                <div class="pct"><input type="text" id="preRate" inputmode="decimal" value="5.00"><span class="suf">% p.a.</span></div>
+              </div>
+              <div class="field">
+                <label class="lbl" for="postRate">Post-judgment rate (% p.a.)</label>
+                <div class="pct"><input type="text" id="postRate" inputmode="decimal" value="5.00"><span class="suf">% p.a.</span></div>
+              </div>
+              <p class="hint" style="grid-column:1/-1;margin-top:-10px">Default 5.00% p.a. statutory rate; edit if a contractual rate was agreed.</p>
+            </div>
+
+            <fieldset id="baseField" hidden>
+              <legend>Post-judgment base</legend>
+              <label class="radio"><input type="radio" name="base" value="principal" checked><span>Principal only</span></label>
+              <label class="radio"><input type="radio" name="base" value="judgment"><span>Judgment Sum (Principal + Pre-Judgment Interest)</span></label>
+            </fieldset>
+
+            <div class="actions">
+              <button type="submit" class="btn">Calculate</button>
+              <button type="button" class="btn secondary" id="resetBtn">Reset</button>
+            </div>
+          </div>
+
+          <section class="result" aria-live="polite">
+            <h2>Result</h2>
+            <div id="resultBody"></div>
+          </section>
+        </div>
+      </form>
+
+      <p class="formula">Simple interest, Actual/365: Days = End date &minus; Start date (exact calendar days); Daily per diem = Base &times; (Rate &divide; 100) &divide; 365; Accrued interest = Base &times; (Rate &divide; 100) &times; (Days &divide; 365).</p>
+      <div class="disclaimer" id="disclaimer"><strong>Disclaimer:</strong> Simple interest calculated on an Actual/365 basis. Pre-judgment interest under s. 11(1) Civil Law Act 1956 is discretionary and cannot be compounded (s. 11(1)(a)), unless an express contractual rate applies (s. 11(1)(b)). Post-judgment statutory interest under O. 42 r. 12 Rules of Court 2012 is 5% p.a. (Practice Direction No. 1 of 2012) unless otherwise agreed or ordered. Does not apply to Shariah-compliant financing judgments, which are governed by O. 42 r. 12A (late payment charge / ta'widh capped at outstanding principal). Indicative estimate only &mdash; not legal advice.</div>
+      <p class="foot">Y Kong, Wong &amp; Partners</p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("embed") === "1") document.body.classList.add("embed");
+
+  function broadcastHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+    try { window.parent.postMessage({ type: "ykw-legal-tool-height", tool: "interest-calculator", height: h }, "*"); } catch (e) {}
+  }
+  window.addEventListener("load", broadcastHeight);
+  window.addEventListener("resize", broadcastHeight);
+  if (window.ResizeObserver) { new ResizeObserver(broadcastHeight).observe(document.body); }
+
+  var DAY_MS = 86400000;
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return t;
+  }
+  function fmt(t) { var d = new Date(t); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function daysBetween(a, b) { return Math.round((b - a) / DAY_MS); }
+
+  function parseNumber(s) {
+    if (s === null || s === undefined) return NaN;
+    var v = String(s).replace(/RM/gi, "").replace(/[,%\s]/g, "").trim();
+    if (!/^\d*\.?\d*$/.test(v) || v === "" || v === ".") return NaN;
+    return Number(v);
+  }
+  /* Round half-up to 2 d.p. without binary floating point drift. */
+  function round2(x) {
+    var s = (x + Number.EPSILON * Math.max(1, Math.abs(x)) * 4).toFixed(6);
+    var neg = s.charAt(0) === "-";
+    if (neg) s = s.slice(1);
+    var p = s.split(".");
+    var whole = Number(p[0]), frac = p[1];
+    var cents = Number(frac.slice(0, 2));
+    if (Number(frac.charAt(2)) >= 5) cents++;
+    if (cents >= 100) { whole++; cents -= 100; }
+    var r = whole + cents / 100;
+    return neg ? -r : r;
+  }
+  function comma(n, dp) {
+    var fixed = Math.abs(n).toFixed(dp);
+    var p = fixed.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (n < 0 ? "-" : "") + p.join(".");
+  }
+  function rm(n) { return "RM " + comma(n, 2); }
+  function pct(n) { return comma(n, 2) + "%"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function mode() { var el = document.querySelector('input[name="mode"]:checked'); return el ? el.value : "pre"; }
+  function base() { var el = document.querySelector('input[name="base"]:checked'); return el ? el.value : "principal"; }
+
+  function syncMode() {
+    var m = mode();
+    $("simpleDates").hidden = m === "combined";
+    $("combinedDates").hidden = m !== "combined";
+    $("singleRateField").hidden = m === "combined";
+    $("combinedRateFields").hidden = m !== "combined";
+    $("baseField").hidden = m !== "combined";
+    if (m === "pre") { $("startLabel").textContent = "Start date (accrual / date interest runs from)"; $("endLabel").textContent = "End date (judgment date)"; }
+    if (m === "post") { $("startLabel").textContent = "Start date (judgment date)"; $("endLabel").textContent = "End date (satisfaction / calculation date)"; }
+  }
+
+  function row(label, value, sub, emph) {
+    return '<tr' + (emph ? ' class="emph"' : '') + '><th>' + label + '</th><td>' + value + (sub ? '<small style="display:block;font-weight:400;color:#4A5568;font-size:14px;line-height:1.5;white-space:normal">' + sub + '</small>' : '') + '</td></tr>';
+  }
+
+  function calculate() {
+    syncMode();
+    var m = mode();
+    var out = $("resultBody");
+    var errs = [];
+    var P = parseNumber($("principal").value);
+    if (isNaN(P) || P < 0) errs.push("Please enter a valid principal sum in RM (for example 100,000.00).");
+
+    var r1, r2, d1s, d1e, d2s, d2e;
+    if (m === "combined") {
+      r1 = parseNumber($("preRate").value);
+      r2 = parseNumber($("postRate").value);
+      if (isNaN(r1) || r1 < 0) errs.push("Please enter a valid pre-judgment interest rate.");
+      if (isNaN(r2) || r2 < 0) errs.push("Please enter a valid post-judgment interest rate.");
+      d1s = parseISO($("accrualDate").value);
+      d1e = parseISO($("judgmentDate").value);
+      d2s = d1e;
+      d2e = parseISO($("satisfactionDate").value);
+      if (d1s === null) errs.push("Please enter a valid Accrual / Writ date.");
+      if (d1e === null) errs.push("Please enter a valid Judgment date.");
+      if (d2e === null) errs.push("Please enter a valid Satisfaction / Calculation date.");
+      if (d1s !== null && d1e !== null && d1e < d1s) errs.push("The Judgment date (" + fmt(d1e) + ") is earlier than the Accrual / Writ date (" + fmt(d1s) + ").");
+      if (d1e !== null && d2e !== null && d2e < d1e) errs.push("The Satisfaction / Calculation date (" + fmt(d2e) + ") is earlier than the Judgment date (" + fmt(d1e) + ").");
+    } else {
+      r1 = parseNumber($("rate").value);
+      if (isNaN(r1) || r1 < 0) errs.push("Please enter a valid interest rate.");
+      d1s = parseISO($("startDate").value);
+      d1e = parseISO($("endDate").value);
+      if (d1s === null) errs.push("Please enter a valid start date.");
+      if (d1e === null) errs.push("Please enter a valid end date.");
+      if (d1s !== null && d1e !== null && d1e < d1s) errs.push("The end date (" + fmt(d1e) + ") is earlier than the start date (" + fmt(d1s) + ").");
+    }
+
+    if (errs.length) {
+      out.innerHTML = '<div class="note err"><strong>Please check your entries:</strong><ul>' + errs.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></div>";
+      broadcastHeight();
+      return;
+    }
+
+    var html = "";
+    var preInt = 0, postInt = 0;
+
+    if (m === "pre" || m === "combined") {
+      var preDays = daysBetween(d1s, d1e);
+      var prePerDiem = P * (r1 / 100) / 365;
+      preInt = round2(P * (r1 / 100) * (preDays / 365));
+    }
+    if (m === "post") {
+      var postDays0 = daysBetween(d1s, d1e);
+      postInt = round2(P * (r1 / 100) * (postDays0 / 365));
+    }
+
+    if (m === "pre") {
+      var total = round2(P + preInt);
+      html += '<p class="primary-label">Total payable (principal + pre-judgment interest)</p><div class="total" id="totalPayable">' + rm(total) + '</div>';
+      html += '<table class="out"><tbody>' +
+        row("Principal sum", rm(P)) +
+        row("Period", esc(fmt(d1s)) + " &ndash; " + esc(fmt(d1e))) +
+        row("Exact day count", '<span id="days">' + comma(preDays, 0) + '</span> days') +
+        row("Interest rate", pct(r1) + " p.a.") +
+        row("Daily per diem", '<span id="perDiem">' + rm(round2(prePerDiem)) + '</span>/day', "RM " + comma(prePerDiem, 4) + "/day unrounded") +
+        row("Pre-judgment interest", '<span id="preInterest">' + rm(preInt) + '</span>', null, true) +
+        row("Post-judgment interest", '<span id="postInterest">' + rm(0) + '</span>', "Not applicable in Pre-Judgment mode") +
+        row("Total payable", rm(total), null, true) +
+        '</tbody></table>';
+      html += '<p class="cite">Statutory basis: pre-judgment interest under <strong>s. 11(1) Civil Law Act 1956</strong>.</p>';
+    } else if (m === "post") {
+      var pd = P * (r1 / 100) / 365;
+      var total2 = round2(P + postInt);
+      html += '<p class="primary-label">Total payable (principal + post-judgment interest)</p><div class="total" id="totalPayable">' + rm(total2) + '</div>';
+      html += '<table class="out"><tbody>' +
+        row("Principal sum", rm(P)) +
+        row("Period", esc(fmt(d1s)) + " &ndash; " + esc(fmt(d1e))) +
+        row("Exact day count", '<span id="days">' + comma(postDays0, 0) + '</span> days') +
+        row("Interest rate", pct(r1) + " p.a.") +
+        row("Daily per diem", '<span id="perDiem">' + rm(round2(pd)) + '</span>/day', "RM " + comma(pd, 4) + "/day unrounded") +
+        row("Pre-judgment interest", '<span id="preInterest">' + rm(0) + '</span>', "Not applicable in Post-Judgment mode") +
+        row("Post-judgment interest", '<span id="postInterest">' + rm(postInt) + '</span>', null, true) +
+        row("Total payable", rm(total2), null, true) +
+        '</tbody></table>';
+      html += '<p class="cite">Statutory basis: post-judgment interest under <strong>O. 42 r. 12 Rules of Court 2012</strong> / <strong>Practice Direction No. 1 of 2012</strong>.</p>';
+    } else {
+      var postDays = daysBetween(d2s, d2e);
+      var useJudgment = base() === "judgment";
+      var postBase = useJudgment ? round2(P + preInt) : P;
+      var postPerDiem = postBase * (r2 / 100) / 365;
+      var prePD = P * (r1 / 100) / 365;
+      postInt = round2(postBase * (r2 / 100) * (postDays / 365));
+      var total3 = round2(P + preInt + postInt);
+      html += '<p class="primary-label">Total payable (principal + pre-judgment + post-judgment interest)</p><div class="total" id="totalPayable">' + rm(total3) + '</div>';
+      html += '<table class="out"><tbody>' +
+        row("Principal sum", rm(P)) +
+        row("Pre-judgment period", esc(fmt(d1s)) + " &ndash; " + esc(fmt(d1e)), '<span id="preDays">' + comma(preDays, 0) + '</span> days &middot; ' + pct(r1) + ' p.a. &middot; per diem ' + rm(round2(prePD)) + '/day') +
+        row("Pre-judgment interest", '<span id="preInterest">' + rm(preInt) + '</span>', null, true) +
+        row("Post-judgment period", esc(fmt(d2s)) + " &ndash; " + esc(fmt(d2e)), '<span id="postDays">' + comma(postDays, 0) + '</span> days &middot; ' + pct(r2) + ' p.a. &middot; per diem ' + rm(round2(postPerDiem)) + '/day') +
+        row("Post-judgment base", rm(postBase), useJudgment ? "Judgment Sum (Principal + Pre-Judgment Interest)" : "Principal only") +
+        row("Post-judgment interest", '<span id="postInterest">' + rm(postInt) + '</span>', null, true) +
+        row("Total payable", '<span id="totalRow">' + rm(total3) + '</span>', null, true) +
+        '</tbody></table>';
+      html += '<p class="cite">Statutory basis: pre-judgment interest under <strong>s. 11(1) Civil Law Act 1956</strong>; post-judgment interest under <strong>O. 42 r. 12 Rules of Court 2012</strong> / <strong>Practice Direction No. 1 of 2012</strong>.</p>';
+    }
+    out.innerHTML = html;
+    broadcastHeight();
+  }
+
+  function formatPrincipal() {
+    var v = parseNumber($("principal").value);
+    if (!isNaN(v)) $("principal").value = comma(v, 2);
+  }
+  function formatRate(el) {
+    var v = parseNumber(el.value);
+    if (!isNaN(v)) el.value = v.toFixed(2);
+  }
+
+  $("intForm").addEventListener("submit", function (e) { e.preventDefault(); formatPrincipal(); calculate(); });
+  $("principal").addEventListener("blur", function () { formatPrincipal(); calculate(); });
+  ["rate", "preRate", "postRate"].forEach(function (id) { $(id).addEventListener("blur", function () { formatRate($(id)); calculate(); }); });
+  $("intForm").addEventListener("input", function (e) { if (e.target && e.target.id === "principal") return; calculate(); });
+  $("intForm").addEventListener("change", calculate);
+  $("principal").addEventListener("input", calculate);
+
+  $("resetBtn").addEventListener("click", function () {
+    document.querySelector('input[name="mode"][value="pre"]').checked = true;
+    document.querySelector('input[name="base"][value="principal"]').checked = true;
+    $("principal").value = "100,000.00";
+    $("startDate").value = "2025-01-01"; $("endDate").value = "2026-01-01";
+    $("accrualDate").value = "2025-01-01"; $("judgmentDate").value = "2026-01-01"; $("satisfactionDate").value = "2026-07-01";
+    $("rate").value = "5.00"; $("preRate").value = "5.00"; $("postRate").value = "5.00";
+    calculate();
+  });
+
+  if (params.get("mode") && document.querySelector('input[name="mode"][value="' + params.get("mode").replace(/[^a-z]/g, "") + '"]')) {
+    document.querySelector('input[name="mode"][value="' + params.get("mode") + '"]').checked = true;
+  }
+  calculate();
+
+  window.YKWInterest = { calculate: calculate, daysBetween: daysBetween, parseISO: parseISO, round2: round2 };
+})();
+</script>
+</body>
+</html>
