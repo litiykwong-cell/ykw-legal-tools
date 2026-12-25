@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Indicative Malaysian statutory calculators from Y Kong, Wong &amp; Partners: CIPAA timelines, AIAC fees, tenancy stamp duty and SPA conveyancing costs."
+      content="Indicative Malaysian statutory calculators from Y Kong, Wong &amp; Partners: CIPAA timelines, AIAC fees, tenancy stamp duty, SPA conveyancing costs, limitation periods and pre- and post-judgment interest."
     />
     <title>YKW Legal Tools | Y Kong, Wong &amp; Partners</title>
     <meta property="og:title" content="YKW Legal Tools" />
@@ -21,10 +21,310 @@
       href="https://fonts.googleapis.com/css2?family=Afacad:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/ykw-legal-tools/assets/index-CozRpTpy.js"></script>
-    <link rel="stylesheet" crossorigin href="/ykw-legal-tools/assets/index-Dzv1cmDV.css">
+    <link rel="stylesheet" crossorigin href="/ykw-legal-tools/assets/index-Dzv1cmDV.css" />
+    <style>
+      /* Unified 6-tab shell. Reuses the widget stylesheet; additions only. */
+      button.tab {
+        cursor: pointer;
+        font-family: inherit;
+        line-height: 1.5;
+      }
+      button.tab:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .tool-panel {
+        display: block;
+        width: 100%;
+      }
+      .tool-panel[hidden] {
+        display: none;
+      }
+      .tool-frame {
+        display: block;
+        width: 100%;
+        border: 0;
+        background: var(--ivory);
+        min-height: 520px;
+      }
+      .hero p {
+        max-width: 52rem;
+      }
+      @media (max-width: 560px) {
+        .tabs {
+          gap: 0.35rem;
+        }
+        button.tab {
+          padding: 0.45rem 0.75rem;
+          font-size: 0.88rem;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="shell" class="app-shell">
+      <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+          <a class="brand" href="https://ykwong.com.my/">
+            <img src="/ykw-legal-tools/logo.png" alt="Y Kong, Wong &amp; Partners" />
+            <span class="brand-copy">
+              <strong>Y Kong, Wong &amp; Partners</strong>
+              <span>Advocates &amp; Solicitors · Member Firm of Yingke International</span>
+            </span>
+          </a>
+          <div style="display: flex; gap: 0.8rem; align-items: center">
+            <span class="badge">Legal Tools</span>
+            <a class="header-link" href="https://ykwong.com.my/">Back to ykwong.com.my</a>
+          </div>
+        </div>
+      </header>
+      <main class="page">
+        <div class="hero">
+          <h1>YKW Legal Tools</h1>
+          <p>
+            Indicative calculators for CIPAA timelines, AIAC fees, tenancy stamp duty, SPA conveyancing costs,
+            limitation periods, and pre- and post-judgment interest under Malaysian scales verified as at December 2026.
+          </p>
+        </div>
+        <nav class="tabs" aria-label="Calculators" role="tablist">
+          <button type="button" class="tab active" role="tab" id="tab-cipaa" data-tab="cipaa" aria-selected="true">CIPAA Timeline</button>
+          <button type="button" class="tab" role="tab" id="tab-aiac" data-tab="aiac" aria-selected="false">CIPAA &amp; AIAC Fees</button>
+          <button type="button" class="tab" role="tab" id="tab-tenancy" data-tab="tenancy" aria-selected="false">Tenancy</button>
+          <button type="button" class="tab" role="tab" id="tab-spa" data-tab="spa" aria-selected="false">SPA &amp; Loan</button>
+          <button type="button" class="tab" role="tab" id="tab-limitation" data-tab="limitation" aria-selected="false">Limitation Period</button>
+          <button type="button" class="tab" role="tab" id="tab-interest" data-tab="interest" aria-selected="false">Interest</button>
+        </nav>
+        <div class="tool-panel" id="panel-cipaa" role="tabpanel" aria-labelledby="tab-cipaa">
+          <iframe class="tool-frame" data-kind="spa" data-src="/ykw-legal-tools/cipaa-timeline/?embed=1" title="CIPAA Timeline Calculator" loading="eager"></iframe>
+        </div>
+        <div class="tool-panel" id="panel-aiac" role="tabpanel" aria-labelledby="tab-aiac" hidden>
+          <iframe class="tool-frame" data-kind="spa" data-src="/ykw-legal-tools/aiac-fees/?embed=1" title="CIPAA and AIAC Fees Calculator" loading="lazy"></iframe>
+        </div>
+        <div class="tool-panel" id="panel-tenancy" role="tabpanel" aria-labelledby="tab-tenancy" hidden>
+          <iframe class="tool-frame" data-kind="spa" data-src="/ykw-legal-tools/tenancy/?embed=1" title="Tenancy Stamp Duty Calculator" loading="lazy"></iframe>
+        </div>
+        <div class="tool-panel" id="panel-spa" role="tabpanel" aria-labelledby="tab-spa" hidden>
+          <iframe class="tool-frame" data-kind="spa" data-src="/ykw-legal-tools/spa-loan/?embed=1" title="SPA and Loan Calculator" loading="lazy"></iframe>
+        </div>
+        <div class="tool-panel" id="panel-limitation" role="tabpanel" aria-labelledby="tab-limitation" hidden>
+          <iframe class="tool-frame" data-kind="standalone" data-src="/ykw-legal-tools/limitation-calculator.html?embed=1" title="Limitation Period Calculator" loading="lazy"></iframe>
+        </div>
+        <div class="tool-panel" id="panel-interest" role="tabpanel" aria-labelledby="tab-interest" hidden>
+          <iframe class="tool-frame" data-kind="standalone" data-src="/ykw-legal-tools/interest-calculator.html?embed=1" title="Pre-Judgment and Post-Judgment Interest Calculator" loading="lazy"></iframe>
+        </div>
+      </main>
+      <footer class="site-footer" id="siteFooter">
+        <div class="footer-inner">
+          <span>Y Kong, Wong &amp; Partners · ykwong.com.my</span>
+          <a class="cta" href="https://ykwong.com.my/contact-us">Enquire with Our Team →</a>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+
+        var TABS = ["cipaa", "aiac", "tenancy", "spa", "limitation", "interest"];
+        var ALIASES = {
+          cipaa: "cipaa",
+          "cipaa-timeline": "cipaa",
+          timeline: "cipaa",
+          aiac: "aiac",
+          "aiac-fees": "aiac",
+          fees: "aiac",
+          "cipaa-aiac-fees": "aiac",
+          tenancy: "tenancy",
+          "stamp-duty": "tenancy",
+          spa: "spa",
+          "spa-loan": "spa",
+          loan: "spa",
+          limitation: "limitation",
+          "limitation-period": "limitation",
+          "limitation-calculator": "limitation",
+          interest: "interest",
+          "interest-calculator": "interest",
+          "judgment-interest": "interest"
+        };
+
+        var params = new URLSearchParams(window.location.search);
+        var embed = params.get("embed") === "1";
+        var shell = document.getElementById("shell");
+        if (embed) {
+          shell.className = "app-shell embed";
+          var header = document.getElementById("siteHeader");
+          var footer = document.getElementById("siteFooter");
+          if (header) header.parentNode.removeChild(header);
+          if (footer) footer.parentNode.removeChild(footer);
+        }
+
+        function normalise(value) {
+          if (!value) return null;
+          var key = String(value).replace(/^#/, "").trim().toLowerCase();
+          try {
+            key = decodeURIComponent(key);
+          } catch (e) {}
+          return ALIASES[key] || null;
+        }
+
+        function tabFromLocation() {
+          var q = new URLSearchParams(window.location.search);
+          return normalise(q.get("tab")) || normalise(window.location.hash) || "cipaa";
+        }
+
+        function frameOf(id) {
+          return document.querySelector("#panel-" + id + " iframe");
+        }
+
+        function hideInnerChrome(frame) {
+          try {
+            var doc = frame.contentDocument;
+            if (!doc || !doc.head) return;
+            if (doc.getElementById("ykw-shell-trim")) return;
+            var style = doc.createElement("style");
+            style.id = "ykw-shell-trim";
+            if (frame.getAttribute("data-kind") === "spa") {
+              style.textContent =
+                ".hero, nav.tabs { display: none !important; }" +
+                ".embed .page, .page { width: 100% !important; padding-top: 0 !important; padding-bottom: 0.4rem !important; }";
+            } else {
+              style.textContent =
+                "body.embed .wrap, .wrap { padding: 0 0 8px !important; max-width: 100% !important; }";
+            }
+            doc.head.appendChild(style);
+          } catch (e) {}
+        }
+
+        function contentBottom(doc) {
+          var max = 0;
+          var nodes = doc.body.querySelectorAll("*");
+          for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            var cs = doc.defaultView.getComputedStyle(el);
+            if (cs.display === "none" || cs.visibility === "hidden" || cs.position === "fixed") continue;
+            var r = el.getBoundingClientRect();
+            if (r.height === 0 && r.width === 0) continue;
+            var bottom = r.bottom + (doc.defaultView.scrollY || 0);
+            if (bottom > max) max = bottom;
+          }
+          return Math.ceil(max);
+        }
+
+        function fit(frame) {
+          try {
+            var doc = frame.contentDocument;
+            if (!doc || !doc.body) return;
+            // Shrink first so min-height:100% on the inner page cannot inflate the measurement.
+            var prev = frame.style.height;
+            frame.style.height = "80px";
+            var h = contentBottom(doc);
+            if (h < 200) {
+              frame.style.height = prev || "";
+              return;
+            }
+            frame.style.height = h + 8 + "px";
+          } catch (e) {}
+        }
+
+        function prepare(frame) {
+          if (!frame.getAttribute("src")) {
+            frame.setAttribute("src", frame.getAttribute("data-src"));
+          }
+          if (frame.getAttribute("data-bound") === "1") {
+            hideInnerChrome(frame);
+            fit(frame);
+            return;
+          }
+          frame.setAttribute("data-bound", "1");
+          frame.addEventListener("load", function () {
+            hideInnerChrome(frame);
+            fit(frame);
+            setTimeout(function () {
+              hideInnerChrome(frame);
+              fit(frame);
+            }, 250);
+            setTimeout(function () {
+              fit(frame);
+            }, 900);
+            try {
+              var doc = frame.contentDocument;
+              if (doc && window.ResizeObserver) {
+                var ro = new ResizeObserver(function () {
+                  fit(frame);
+                });
+                ro.observe(doc.documentElement);
+                if (doc.body) ro.observe(doc.body);
+              }
+              if (doc) {
+                doc.addEventListener("click", function () {
+                  setTimeout(function () {
+                    fit(frame);
+                  }, 60);
+                });
+                doc.addEventListener("input", function () {
+                  setTimeout(function () {
+                    fit(frame);
+                  }, 60);
+                });
+                doc.addEventListener("change", function () {
+                  setTimeout(function () {
+                    fit(frame);
+                  }, 60);
+                });
+              }
+            } catch (e) {}
+          });
+        }
+
+        var current = null;
+
+        function show(id, updateUrl) {
+          if (TABS.indexOf(id) < 0) id = "cipaa";
+          current = id;
+          TABS.forEach(function (tab) {
+            var btn = document.getElementById("tab-" + tab);
+            var panel = document.getElementById("panel-" + tab);
+            var on = tab === id;
+            btn.className = on ? "tab active" : "tab";
+            btn.setAttribute("aria-selected", on ? "true" : "false");
+            if (on) panel.removeAttribute("hidden");
+            else panel.setAttribute("hidden", "");
+          });
+          var frame = frameOf(id);
+          prepare(frame);
+          fit(frame);
+          if (updateUrl && window.history && history.replaceState) {
+            var url = new URL(window.location.href);
+            url.searchParams.set("tab", id);
+            if (url.hash && normalise(url.hash)) url.hash = "";
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        }
+
+        document.querySelector(".tabs").addEventListener("click", function (ev) {
+          var btn = ev.target.closest("button[data-tab]");
+          if (!btn) return;
+          show(btn.getAttribute("data-tab"), true);
+        });
+
+        window.addEventListener("hashchange", function () {
+          var id = normalise(window.location.hash);
+          if (id) show(id, false);
+        });
+
+        window.addEventListener("message", function (ev) {
+          if (!ev.data || ev.data.type !== "ykw-legal-tool-height") return;
+          TABS.forEach(function (tab) {
+            var frame = frameOf(tab);
+            if (frame && frame.contentWindow === ev.source) fit(frame);
+          });
+        });
+
+        window.addEventListener("resize", function () {
+          if (current) fit(frameOf(current));
+        });
+
+        show(tabFromLocation(), false);
+      })();
+    </script>
   </body>
 </html>
