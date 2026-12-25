@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Search Insights | Y Kong, Wong &amp; Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#fff;height:235px;overflow:hidden}
+  *{box-sizing:border-box}
+  .wrap{height:235px;display:flex;flex-direction:column;font-family:'Open Sans',-apple-system,'Segoe UI',sans-serif;color:#00123A;background:#fff}
+  .bar{display:flex;align-items:center;gap:10px}
+  .field{position:relative;flex:1;min-width:0}
+  .field svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#8B6F2D;pointer-events:none}
+  input{width:100%;height:44px;padding:0 40px 0 40px;border:1.5px solid #E2DDD2;border-radius:999px;background:#fff;color:#00123A;font:400 14px 'Open Sans',sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+  input::placeholder{color:#8a8f9c}
+  input:focus{border-color:#E3B969;box-shadow:0 0 0 3px rgba(227,185,105,.25)}
+  input::-webkit-search-cancel-button{display:none}
+  .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#00123A;font-size:20px;line-height:1;cursor:pointer;display:none}
+  .clear:hover{background:#F9F7F3}
+  .count{flex:none;font:600 12px 'Afacad','Open Sans',sans-serif;letter-spacing:.04em;color:#8B6F2D;white-space:nowrap;min-width:70px;text-align:right}
+  .panel{flex:1;min-height:0;margin-top:10px;background:#F9F7F3;border:1px solid #ECE7DC;border-left:4px solid #E3B969;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column}
+  .label{font:700 10.5px 'Open Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8B6F2D;margin:0 0 7px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .chip{border:1px solid #E3B969;background:#fff;color:#00123A;border-radius:999px;padding:3px 11px;font:600 12px 'Open Sans',sans-serif;cursor:pointer}
+  .chip:hover,.chip:focus{background:#00123A;color:#fff;border-color:#00123A;outline:none}
+  .list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:#E3B969 transparent}
+  a.row{display:flex;align-items:baseline;gap:8px;padding:5px 8px;border-radius:7px;text-decoration:none;color:#00123A;background:transparent}
+  a.row:hover,a.row:focus{background:#fff;outline:none;box-shadow:inset 0 0 0 1px #E3B969}
+  .t{flex:1;min-width:0;font:600 13px 'Afacad','Open Sans',sans-serif;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{flex:none;font:600 10px 'Open Sans',sans-serif;color:#8B6F2D;border:1px solid #E3B969;border-radius:999px;padding:1px 7px;white-space:nowrap;background:#fff}
+  .lang{flex:none;font:700 9.5px 'Open Sans',sans-serif;color:#fff;background:#00123A;border-radius:4px;padding:1px 5px}
+  .empty{padding:10px 8px;font-size:13px;color:#475569}
+  .empty a{color:#8B6F2D;font-weight:600}
+  @media (max-width:520px){
+    .badge{display:none}
+    input{font-size:13px;padding-left:36px}
+    .count{min-width:0;font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input id="q" type="search" autocomplete="off" aria-label="Search Insights articles" placeholder="Search articles by topic, statute, or keyword — e.g. CIPAA, winding up, 数据中心...">
+      <button id="clear" class="clear" type="button" aria-label="Clear search" title="Clear">&times;</button>
+    </div>
+    <div id="count" class="count" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div id="idle">
+      <p class="label">Quick topics</p>
+      <div class="chips" id="chips"></div>
+      <p class="label">Latest articles</p>
+    </div>
+    <div class="list" id="list" role="list"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var DATA=[], q=document.getElementById('q'), clear=document.getElementById('clear'),
+      count=document.getElementById('count'), list=document.getElementById('list'),
+      idle=document.getElementById('idle'), chips=document.getElementById('chips');
+  var TOPICS=['CIPAA','Data Centres','Winding Up','Employment','Stamp Duty','数据中心'];
+  function norm(s){return (s||'').toLowerCase().replace(/centers?/g,function(m){return m.replace('center','centre');}).replace(/[\u2018\u2019']/g,'').replace(/\s+/g,' ').trim();}
+  function hay(a){return norm([a.title,a.category,(a.categories||[]).join(' '),a.keywords].join(' '));}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function row(a){
+    return '<a class="row" role="listitem" target="_top" href="'+esc(a.url)+'" title="'+esc(a.title)+'">'+
+      '<span class="t"'+(a.lang==='zh'?' lang="zh-CN"':'')+'>'+esc(a.title)+'</span>'+
+      (a.lang==='zh'?'<span class="lang">中文</span>':'')+
+      '<span class="badge">'+esc(a.category)+'</span></a>';
+  }
+  function render(){
+    var v=norm(q.value);
+    clear.style.display=q.value?'block':'none';
+    if(!DATA.length){count.textContent='';return;}
+    if(!v){
+      idle.style.display='block';
+      count.textContent=DATA.length+' articles';
+      list.innerHTML=DATA.slice(0,6).map(row).join('');
+      return;
+    }
+    idle.style.display='none';
+    var terms=v.split(' ').filter(Boolean);
+    var hits=DATA.map(function(a,i){
+      var h=hay(a), t=norm(a.title);
+      if(!terms.every(function(w){return h.indexOf(w)>-1;})) return null;
+      var score=terms.every(function(w){return t.indexOf(w)>-1;})?0:1;
+      return {a:a,s:score,i:i};
+    }).filter(Boolean).sort(function(x,y){return x.s-y.s||x.i-y.i;});
+    count.textContent=hits.length+(hits.length===1?' result':' results');
+    list.innerHTML=hits.length?hits.map(function(x){return row(x.a);}).join(''):
+      '<div class="empty">No articles match &ldquo;'+esc(q.value)+'&rdquo;. Try another keyword, or <a target="_top" href="https://ykwong.com.my/insights/all-insights">browse all Insights</a>.</div>';
+    list.scrollTop=0;
+  }
+  TOPICS.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;
+    b.addEventListener('click',function(){q.value=t;render();q.focus();});
+    chips.appendChild(b);
+  });
+  q.addEventListener('input',render);
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';render();}});
+  clear.addEventListener('click',function(){q.value='';render();q.focus();});
+  fetch('insights-index.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    DATA=d; render();
+  }).catch(function(){
+    count.textContent='';
+    list.innerHTML='<div class="empty">Search is unavailable right now. <a target="_top" href="https://ykwong.com.my/insights/all-insights">Browse all Insights</a>.</div>';
+  });
+})();
+</script>
+</body>
+</html>
