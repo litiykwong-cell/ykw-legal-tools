@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Indicative Malaysian statutory calculators from Y Kong, Wong &amp; Partners: CIPAA timelines, AIAC fees, tenancy stamp duty, SPA conveyancing costs, limitation periods, pre- and post-judgment interest and stamp duty."
+      content="Indicative Malaysian statutory calculators from Y Kong, Wong &amp; Partners: CIPAA timelines, AIAC fees, tenancy stamp duty, SPA conveyancing costs and stamp duty."
     />
     <title>YKW Legal Tools | Y Kong, Wong &amp; Partners</title>
     <meta property="og:title" content="YKW Legal Tools" />
@@ -23,7 +23,7 @@
     />
     <link rel="stylesheet" crossorigin href="/ykw-legal-tools/assets/index-Dzv1cmDV.css" />
     <style>
-      /* Unified 7-tab shell. Reuses the widget stylesheet; additions only. */
+      /* Unified 5-tab shell. Reuses the widget stylesheet; additions only. */
       button.tab {
         cursor: pointer;
         font-family: inherit;
@@ -83,7 +83,7 @@
           <h1>YKW Legal Tools</h1>
           <p>
             Indicative calculators for CIPAA timelines, AIAC fees, tenancy stamp duty, SPA conveyancing costs,
-            limitation periods, pre- and post-judgment interest, and stamp duty under Malaysian scales verified as at December 2026.
+            and stamp duty under Malaysian scales verified as at December 2026.
           </p>
         </div>
         <nav class="tabs" aria-label="Calculators" role="tablist">
@@ -91,8 +91,6 @@
           <button type="button" class="tab" role="tab" id="tab-aiac" data-tab="aiac" aria-selected="false">CIPAA &amp; AIAC Fees</button>
           <button type="button" class="tab" role="tab" id="tab-tenancy" data-tab="tenancy" aria-selected="false">Tenancy</button>
           <button type="button" class="tab" role="tab" id="tab-spa" data-tab="spa" aria-selected="false">SPA &amp; Loan</button>
-          <button type="button" class="tab" role="tab" id="tab-limitation" data-tab="limitation" aria-selected="false">Limitation Period</button>
-          <button type="button" class="tab" role="tab" id="tab-interest" data-tab="interest" aria-selected="false">Interest</button>
           <button type="button" class="tab" role="tab" id="tab-stampduty" data-tab="stampduty" aria-selected="false">Stamp Duty</button>
         </nav>
         <div class="tool-panel" id="panel-cipaa" role="tabpanel" aria-labelledby="tab-cipaa">
@@ -106,12 +104,6 @@
         </div>
         <div class="tool-panel" id="panel-spa" role="tabpanel" aria-labelledby="tab-spa" hidden>
           <iframe class="tool-frame" data-kind="spa" data-src="/ykw-legal-tools/spa-loan/?embed=1" title="SPA and Loan Calculator" loading="lazy"></iframe>
-        </div>
-        <div class="tool-panel" id="panel-limitation" role="tabpanel" aria-labelledby="tab-limitation" hidden>
-          <iframe class="tool-frame" data-kind="standalone" data-src="/ykw-legal-tools/limitation-calculator.html?embed=1" title="Limitation Period Calculator" loading="lazy"></iframe>
-        </div>
-        <div class="tool-panel" id="panel-interest" role="tabpanel" aria-labelledby="tab-interest" hidden>
-          <iframe class="tool-frame" data-kind="standalone" data-src="/ykw-legal-tools/interest-calculator.html?embed=1" title="Pre-Judgment and Post-Judgment Interest Calculator" loading="lazy"></iframe>
         </div>
         <div class="tool-panel" id="panel-stampduty" role="tabpanel" aria-labelledby="tab-stampduty" hidden>
           <iframe class="tool-frame" data-kind="standalone" data-src="/ykw-legal-tools/stamp-duty-calculator.html?embed=1" title="Malaysia Stamp Duty Calculator" loading="lazy"></iframe>
@@ -128,7 +120,7 @@
       (function () {
         "use strict";
 
-        var TABS = ["cipaa", "aiac", "tenancy", "spa", "limitation", "interest", "stampduty"];
+        var TABS = ["cipaa", "aiac", "tenancy", "spa", "stampduty"];
         var ALIASES = {
           cipaa: "cipaa",
           "cipaa-timeline": "cipaa",
@@ -142,12 +134,6 @@
           spa: "spa",
           "spa-loan": "spa",
           loan: "spa",
-          limitation: "limitation",
-          "limitation-period": "limitation",
-          "limitation-calculator": "limitation",
-          interest: "interest",
-          "interest-calculator": "interest",
-          "judgment-interest": "interest",
           stampduty: "stampduty",
           "stamp-duty-calculator": "stampduty",
           "malaysia-stamp-duty": "stampduty"
