@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malaysia Stamp Duty Calculator 2026 | Y Kong, Wong &amp; Partners</title>
-<meta name="description" content="Indicative 2026 Malaysia stamp duty calculator for property transfers (MOT), loan agreements, tenancy agreements and share transfers under the Stamp Act 1949, from Y Kong, Wong &amp; Partners.">
+<meta name="description" content="Indicative 2026 Malaysia stamp duty calculator for property transfers (MOT), loan agreements, tenancy agreements, share transfers and business / asset purchases (APA / BTA) under the Stamp Act 1949, from Y Kong, Wong &amp; Partners.">
 <link rel="icon" type="image/png" href="/ykw-legal-tools/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
   .body{padding:24px 30px 30px}
   body.embed .body{padding:18px 22px 22px}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:6px;background:var(--ivory);border:1px solid var(--line);border-radius:10px}
-  .tabs button{flex:1 1 170px;appearance:none;cursor:pointer;font:inherit;font-weight:600;color:var(--navy);background:transparent;border:1.5px solid transparent;border-radius:8px;padding:9px 12px;min-height:46px;line-height:1.35}
+  .tabs button{flex:1 1 150px;min-width:0;overflow-wrap:break-word;appearance:none;cursor:pointer;font:inherit;font-weight:600;color:var(--navy);background:transparent;border:1.5px solid transparent;border-radius:8px;padding:9px 12px;min-height:46px;line-height:1.35}
   .tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
   .tabs button:focus-visible{outline:3px solid rgba(227,185,105,.7)}
   .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px}
@@ -92,6 +92,8 @@
   @media (max-width:460px){
     .two{grid-template-columns:1fr}
     .tabs button{flex:1 1 44%;font-size:15px;padding:8px 8px}
+  .apa-tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:0 8px;margin-left:6px;border:1px solid var(--line);color:var(--muted);background:#fff}
+  .apa-tag.ex{border-color:var(--gold);color:var(--navy);background:#FBF6EA}
     table.out th,table.out td{padding:7px 6px;font-size:14px}
   }
 </style>
@@ -103,7 +105,7 @@
       <div class="head-copy">
         <p class="eyebrow" data-i18n="eyebrow">Y Kong, Wong &amp; Partners &middot; Legal Tools</p>
         <h1 data-i18n="title">Malaysia Stamp Duty Calculator</h1>
-        <p class="sub" data-i18n="sub">Indicative stamp duty under the Stamp Act 1949, as in force in 2026, for property transfers, loan agreements, tenancy agreements and share transfers.</p>
+        <p class="sub" data-i18n="sub">Indicative stamp duty under the Stamp Act 1949, as in force in 2026, for property transfers, loan agreements, tenancy agreements, share transfers and business / asset purchases (APA / BTA).</p>
       </div>
       <div class="lang" role="group" aria-label="Language / 语言">
         <button type="button" id="langEn" aria-pressed="true" lang="en">EN</button>
@@ -116,6 +118,7 @@
         <button type="button" role="tab" id="tab-loan" data-tab="loan" aria-selected="false" aria-controls="form-loan" data-i18n="tab_loan">Loan / Financing Agreement</button>
         <button type="button" role="tab" id="tab-tenancy" data-tab="tenancy" aria-selected="false" aria-controls="form-tenancy" data-i18n="tab_tenancy">Tenancy Agreement</button>
         <button type="button" role="tab" id="tab-shares" data-tab="shares" aria-selected="false" aria-controls="form-shares" data-i18n="tab_shares">Share Transfer</button>
+        <button type="button" role="tab" id="tab-apa" data-tab="apa" aria-selected="false" aria-controls="form-apa" data-i18n="tab_apa">Business / Asset Purchase (APA / BTA)</button>
       </div>
 
       <div class="grid">
@@ -271,6 +274,68 @@
             <div class="actions">
               <button type="submit" class="btn" data-i18n="calculate">Calculate</button>
               <button type="button" class="btn secondary" data-reset="shares" data-i18n="reset">Reset</button>
+            </div>
+          </form>
+
+          <!-- APA / BTA -->
+          <form id="form-apa" data-panel="apa" novalidate autocomplete="off" role="tabpanel" aria-labelledby="tab-apa" hidden>
+            <div class="field">
+              <label class="lbl" for="apaBuyer" data-i18n="apa_buyer">Buyer / transferee</label>
+              <select id="apaBuyer">
+                <option value="local" data-i18n="apa_buyer_local">Malaysian citizen, permanent resident or Malaysian company</option>
+                <option value="foreign" data-i18n="apa_buyer_foreign">Foreign buyer or foreign company</option>
+              </select>
+              <p class="hint" data-i18n="apa_buyer_hint">A Malaysian citizen, PR or Malaysian company pays the tiered Item 32(a) rates (1% / 2% / 3% / 4%). A foreign buyer or foreign company pays a flat 4% (Item 32(aa)). The 8% rate applies to residential property only, not to business or commercial assets.</p>
+            </div>
+            <fieldset>
+              <legend data-i18n="apa_dut_legend">Dutiable assets (RM)</legend>
+              <div class="field">
+                <label class="lbl" for="apaGoodwill" data-i18n="apa_goodwill">Goodwill / business name</label>
+                <div class="money"><span class="pre">RM</span><input type="text" id="apaGoodwill" inputmode="decimal" placeholder="0.00"></div>
+                <p class="hint" data-i18n="apa_goodwill_hint">If the agreement does not state the goodwill value, LHDN computes it as: Goodwill = Consideration &minus; (Total assets &minus; Total liabilities). If a figure is stated, LHDN takes the higher of that figure and the formula figure.</p>
+              </div>
+              <div class="field">
+                <label class="lbl" for="apaPlant" data-i18n="apa_plant">Plant &amp; machinery / fixed assets</label>
+                <div class="money"><span class="pre">RM</span><input type="text" id="apaPlant" inputmode="decimal" placeholder="0.00"></div>
+              </div>
+              <div class="field">
+                <label class="lbl" for="apaReceivables" data-i18n="apa_receivables">Book debts / receivables (sold to non-bank buyers)</label>
+                <div class="money"><span class="pre">RM</span><input type="text" id="apaReceivables" inputmode="decimal" placeholder="0.00"></div>
+                <p class="hint" data-i18n="apa_receivables_hint">A sale of receivables to an ordinary company buyer is dutiable under Item 32(a). The RM10 rate in Item 32(c) applies only to a sale of receivables to a licensed bank or similar financier under a factoring agreement.</p>
+              </div>
+              <div class="field">
+                <label class="lbl" for="apaOther" data-i18n="apa_other">Other dutiable business assets (e.g. benefit of contracts)</label>
+                <div class="money"><span class="pre">RM</span><input type="text" id="apaOther" inputmode="decimal" placeholder="0.00"></div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="apa_exc_legend">Excluded / exempt / separately stamped items (RM, optional)</legend>
+              <div class="field">
+                <label class="lbl" for="apaStock" data-i18n="apa_stock">Trading stock / inventory &mdash; exempt</label>
+                <div class="money"><span class="pre">RM</span><input type="text" id="apaStock" inputmode="decimal" placeholder="0.00"></div>
+                <p class="hint" data-i18n="apa_stock_hint">Exempt under Item 4, Exemption (a) (Havi Logistics). Whether goods are trading stock is decided from the seller's perspective. If a separate transfer instrument is signed for the trading goods, LHDN charges that instrument ad valorem under Item 32(a).</p>
+              </div>
+              <div class="field">
+                <label class="lbl" for="apaIp" data-i18n="apa_ip">Intellectual property assignments &mdash; exempt</label>
+                <div class="money"><span class="pre">RM</span><input type="text" id="apaIp" inputmode="decimal" placeholder="0.00"></div>
+                <p class="hint" data-i18n="apa_ip_hint">A transfer or assignment on sale of copyright, trade mark, patent or any similar right is exempt (Item 32, Exemption (d)). Whether software or domain names are "similar rights" is not settled and may need LHDN adjudication.</p>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label class="lbl" for="apaProperty" data-i18n="apa_property">Real property &mdash; separately stamped</label>
+                  <div class="money"><span class="pre">RM</span><input type="text" id="apaProperty" inputmode="decimal" placeholder="0.00"></div>
+                </div>
+                <div class="field">
+                  <label class="lbl" for="apaShares" data-i18n="apa_shares">Shares &mdash; separately stamped</label>
+                  <div class="money"><span class="pre">RM</span><input type="text" id="apaShares" inputmode="decimal" placeholder="0.00"></div>
+                </div>
+              </div>
+              <p class="hint" style="margin:-8px 0 8px" data-i18n="apa_sep_hint">Real property and shares are outside s. 21(1). Calculate real property under the Property Transfer (MOT) tab and shares under the Share Transfer tab.</p>
+            </fieldset>
+            <p class="hint" style="margin:-8px 0 16px" data-i18n="apa_intro">An agreement for the sale of business assets is charged as if it were a conveyance on sale (s. 21(1)). Enter the price allocated to each item; the items are charged separately (s. 6). The allocation must reflect the real bargain.</p>
+            <div class="actions">
+              <button type="submit" class="btn" data-i18n="calculate">Calculate</button>
+              <button type="button" class="btn secondary" data-reset="apa" data-i18n="reset">Reset</button>
             </div>
           </form>
         </div>
@@ -559,9 +624,78 @@
     return res;
   }
 
+
+  /* ---------------- Business / asset purchase agreement (APA / BTA), s. 21(1), Item 32(a) / 32(aa) ----------------
+     Source: Vision, "Stamp Duty on Other Assets and Commercial Instruments: 2026 Research Brief" s. 1.
+     input (RM numbers): {
+       buyer: "local" | "foreign",
+       goodwill, plant, receivables, other,          // dutiable
+       stock, ip,                                   // exempt
+       property, shares                             // separately stamped
+     } */
+  function calcAPA(inp) {
+    var keys = ["goodwill", "plant", "receivables", "other", "stock", "ip", "property", "shares"];
+    var v = {}, any = false;
+    for (var i = 0; i < keys.length; i++) {
+      var raw = inp[keys[i]];
+      var n = (raw === undefined || raw === null || raw === "") ? 0 : Number(raw);
+      if (isNaN(n) || n < 0) return { error: "invalid" };
+      v[keys[i]] = toSen(n);
+      if (v[keys[i]] > 0) any = true;
+    }
+    if (!any) return { error: "empty" };
+    var foreign = inp.buyer === "foreign";
+    var dutiable = v.goodwill + v.plant + v.receivables + v.other;
+    var exempt = v.stock + v.ip;
+    var separate = v.property + v.shares;
+    var res = {
+      kind: "apa", buyer: foreign ? "foreign" : "local", parts: v,
+      dutiable: dutiable, exempt: exempt, separate: separate, total: dutiable + exempt + separate,
+      rows: [], notes: [], item: foreign ? "32(aa)" : "32(a)", minApplied: false, zeroBase: false
+    };
+    function dutyOn(base) {
+      if (base <= 0) return { vPrime: 0, duty: 0, rows: [] };
+      if (foreign) { var f = flatPer100(base, 400); return { vPrime: f.vPrime, duty: f.duty, rows: [{ key: "flat", vPrime: f.vPrime, units: f.units, ratePerUnit: 400, duty: f.duty }] }; }
+      var sc = scale32a(base);
+      return { vPrime: sc.vPrime, duty: sc.duty, rows: sc.rows.map(function (r) { return Object.assign({ key: "tier" }, r); }) };
+    }
+    var d = dutyOn(dutiable);
+    res.vPrime = d.vPrime;
+    res.rows = d.rows;
+    res.computedDuty = d.duty;
+    var payable = d.duty;
+    if (dutiable <= 0) {
+      res.zeroBase = true; payable = 0;
+      res.notes.push("apa_zero");
+    } else {
+      var beforeMin = payable;
+      payable = applyMin(payable);
+      res.minApplied = payable !== beforeMin;
+      if (res.minApplied) res.notes.push("min_duty");
+    }
+    res.duty = payable;
+    // Duty that would apply if the exempt stock / IP were also dutiable (for the apportionment comparison).
+    if (exempt > 0) {
+      var alt = dutyOn(dutiable + exempt);
+      var altPay = dutiable + exempt > 0 ? applyMin(alt.duty) : 0;
+      res.dutyIfExemptIncluded = altPay;
+      res.savings = Math.max(0, altPay - payable);
+    } else {
+      res.dutyIfExemptIncluded = payable;
+      res.savings = 0;
+    }
+    if (foreign) res.notes.push("apa_foreign");
+    if (exempt > 0) res.notes.push("apa_exempt");
+    if (v.stock > 0) res.notes.push("apa_stock_instrument");
+    if (separate > 0) res.notes.push("apa_separate");
+    res.notes.push("apa_substance");
+    if (dutiable > 0) res.notes.push("apa_s213");
+    return res;
+  }
+
   return {
     toSen: toSen, scale32a: scale32a, applyMin: applyMin,
-    calcMOT: calcMOT, calcLoan: calcLoan, calcTenancy: calcTenancy, calcShares: calcShares
+    calcMOT: calcMOT, calcLoan: calcLoan, calcTenancy: calcTenancy, calcShares: calcShares, calcAPA: calcAPA
   };
 });
 </script>
@@ -574,9 +708,51 @@
     en: {
       eyebrow: "Y Kong, Wong & Partners · Legal Tools",
       title: "Malaysia Stamp Duty Calculator",
-      sub: "Indicative stamp duty under the Stamp Act 1949, as in force in 2026, for property transfers, loan agreements, tenancy agreements and share transfers.",
-      tab_mot: "Property Transfer (MOT)", tab_loan: "Loan / Financing Agreement", tab_tenancy: "Tenancy Agreement", tab_shares: "Share Transfer",
-      mot_consideration: "Purchase price / consideration (RM)", mot_market: "Market value (RM)",
+      sub: "Indicative stamp duty under the Stamp Act 1949, as in force in 2026, for property transfers, loan agreements, tenancy agreements, share transfers and business / asset purchases (APA / BTA).",
+      tab_mot: "Property Transfer (MOT)", tab_loan: "Loan / Financing Agreement", tab_tenancy: "Tenancy Agreement", tab_shares: "Share Transfer", tab_apa: "Business / Asset Purchase (APA / BTA)",
+      apa_buyer: "Buyer / transferee",
+      apa_buyer_local: "Malaysian citizen, permanent resident or Malaysian company",
+      apa_buyer_foreign: "Foreign buyer or foreign company",
+      apa_buyer_hint: "A Malaysian citizen, PR or Malaysian company pays the tiered Item 32(a) rates (1% / 2% / 3% / 4%). A foreign buyer or foreign company pays a flat 4% (Item 32(aa)). The 8% rate applies to residential property only, not to business or commercial assets.",
+      apa_dut_legend: "Dutiable assets (RM)",
+      apa_goodwill: "Goodwill / business name",
+      apa_goodwill_hint: "If the agreement does not state the goodwill value, LHDN computes it as: Goodwill = Consideration − (Total assets − Total liabilities). If a figure is stated, LHDN takes the higher of that figure and the formula figure.",
+      apa_plant: "Plant & machinery / fixed assets",
+      apa_receivables: "Book debts / receivables (sold to non-bank buyers)",
+      apa_receivables_hint: "A sale of receivables to an ordinary company buyer is dutiable under Item 32(a). The RM10 rate in Item 32(c) applies only to a sale of receivables to a licensed bank or similar financier under a factoring agreement.",
+      apa_other: "Other dutiable business assets (e.g. benefit of contracts)",
+      apa_exc_legend: "Excluded / exempt / separately stamped items (RM, optional)",
+      apa_stock: "Trading stock / inventory — exempt",
+      apa_stock_hint: "Exempt under Item 4, Exemption (a) (Havi Logistics). Whether goods are trading stock is decided from the seller's perspective. If a separate transfer instrument is signed for the trading goods, LHDN charges that instrument ad valorem under Item 32(a).",
+      apa_ip: "Intellectual property assignments — exempt",
+      apa_ip_hint: "A transfer or assignment on sale of copyright, trade mark, patent or any similar right is exempt (Item 32, Exemption (d)). Whether software or domain names are \"similar rights\" is not settled and may need LHDN adjudication.",
+      apa_property: "Real property — separately stamped",
+      apa_shares: "Shares — separately stamped",
+      apa_sep_hint: "Real property and shares are outside s. 21(1). Calculate real property under the Property Transfer (MOT) tab and shares under the Share Transfer tab.",
+      apa_intro: "An agreement for the sale of business assets is charged as if it were a conveyance on sale (s. 21(1)). Enter the price allocated to each item; the items are charged separately (s. 6). The allocation must reflect the real bargain.",
+      apa_total_price: "Total price allocated (all items entered)",
+      apa_row_goodwill: "Goodwill / business name",
+      apa_row_plant: "Plant & machinery / fixed assets",
+      apa_row_receivables: "Book debts / receivables",
+      apa_row_other: "Other dutiable business assets",
+      apa_dutiable: "Dutiable base (sum of dutiable assets)",
+      apa_row_stock: "Trading stock / inventory — exempt (Item 4, Exemption (a))",
+      apa_row_ip: "Intellectual property assignments — exempt (Item 32, Exemption (d))",
+      apa_row_property: "Real property — separately stamped (MOT)",
+      apa_row_shares: "Shares — separately stamped (Item 32(b))",
+      apa_excluded_lbl: "Excluded",
+      apa_flat: "Foreign buyer: flat 4% on business / commercial assets (Item 32(aa))",
+      apa_computed: "Duty computed on the dutiable base",
+      apa_zero_row: "No dutiable assets entered",
+      apa_savings: "Apportionment to exempt stock / IP saves {x}",
+      n_apa_zero: "No dutiable assets were entered, so no ad valorem duty is shown on this agreement. If the agreement in substance sells dutiable business assets, LHDN may assess duty on that basis.",
+      n_apa_foreign: "A foreign buyer or foreign company pays a flat 4% on business and commercial assets (Item 32(aa)). The 8% rate (Item 32(ab)) applies to residential property only.",
+      n_apa_exempt: "Trading stock is exempt under Item 4, Exemption (a), and IP assignments on sale are exempt under Item 32, Exemption (d). They are left out of the dutiable base.",
+      n_apa_stock_instrument: "If a separate transfer instrument is signed for the trading goods, LHDN's position is that that instrument is charged ad valorem under Item 32(a).",
+      n_apa_separate: "Real property and shares are not charged on this agreement. Stamp the real property transfer under the Property Transfer (MOT) tab and the share transfer under the Share Transfer tab.",
+      n_apa_substance: "The apportionment must reflect the real bargain. In Havi Logistics, the Federal Court upheld duty on the whole consideration where the price was in substance paid for the business as a whole, and LHDN may compute goodwill itself.",
+      n_apa_s213: "Once this agreement is stamped with ad valorem duty under s. 21(1), a later conveyance or transfer executed to carry it out is stamped at RM10 (s. 21(3); LHDN guideline).",
+            mot_consideration: "Purchase price / consideration (RM)", mot_market: "Market value (RM)",
       mot_base_hint: "Duty is charged on the consideration or the market value, whichever is higher. If only one is known, enter it.",
       mot_buyer: "Buyer / transferee", buyer_citizen: "Malaysian citizen", buyer_pr: "Permanent resident", buyer_local_co: "Malaysian company",
       buyer_foreign: "Foreigner (non-citizen, not a PR) or foreign company",
@@ -670,9 +846,51 @@
     zh: {
       eyebrow: "Y Kong, Wong & Partners · 法律工具",
       title: "马来西亚印花税计算器",
-      sub: "依据《1949年印花税法令》2026年现行条文，估算产业转让（MOT）、贷款／融资协议、租赁协议及股份转让的印花税。",
-      tab_mot: "产业转让（MOT）", tab_loan: "贷款／融资协议", tab_tenancy: "租赁协议", tab_shares: "股份转让",
-      mot_consideration: "购买价／对价（RM）", mot_market: "市场价值（RM）",
+      sub: "依据《1949年印花税法令》2026年现行条文，估算产业转让（MOT）、贷款／融资协议、租赁协议、股份转让及商业／资产买卖协议（APA／BTA）的印花税。",
+      tab_mot: "产业转让（MOT）", tab_loan: "贷款／融资协议", tab_tenancy: "租赁协议", tab_shares: "股份转让", tab_apa: "商业／资产买卖协议 (APA / BTA)",
+      apa_buyer: "买方／受让人",
+      apa_buyer_local: "马来西亚公民、永久居民或马来西亚公司",
+      apa_buyer_foreign: "外国买方或外国公司",
+      apa_buyer_hint: "马来西亚公民、永久居民或马来西亚公司按第32(a)项的分级税率（1%／2%／3%／4%）缴税。外国买方或外国公司按单一税率4%（第32(aa)项）缴税。8%税率仅适用于住宅产业，不适用于商业或业务资产。",
+      apa_dut_legend: "应税资产（RM）",
+      apa_goodwill: "商誉／商号",
+      apa_goodwill_hint: "若协议未列明商誉价值，LHDN按以下公式计算：商誉＝对价－（总资产－总负债）。若协议列明数额，LHDN取该数额与公式数额中较高者。",
+      apa_plant: "厂房及机器／固定资产",
+      apa_receivables: "应收账款／应收款项（出售予非银行买方）",
+      apa_receivables_hint: "向一般公司买方出售应收款项，须按第32(a)项缴税。第32(c)项的RM10税率仅适用于根据保理协议向持牌银行或类似融资机构出售应收款项。",
+      apa_other: "其他应税业务资产（例如合约权益）",
+      apa_exc_legend: "除外／豁免／另行加盖印花的项目（RM，可选）",
+      apa_stock: "贸易存货／库存——豁免",
+      apa_stock_hint: "根据第4项豁免(a)获豁免（Havi Logistics案）。货物是否属于贸易存货，从卖方的角度判断。若就贸易货物另行签署转让文书，LHDN对该文书按第32(a)项从价征收。",
+      apa_ip: "知识产权转让——豁免",
+      apa_ip_hint: "出售版权、商标、专利或任何类似权利的转让或让与获豁免（第32项豁免(d)）。软件或域名是否属于“类似权利”尚未明确，可能须由LHDN裁定。",
+      apa_property: "不动产——另行加盖印花",
+      apa_shares: "股份——另行加盖印花",
+      apa_sep_hint: "不动产及股份不在第21(1)条范围内。不动产请在“产业转让（MOT）”标签页计算，股份请在“股份转让”标签页计算。",
+      apa_intro: "出售业务资产的协议，视同买卖转让文书征收印花税（第21(1)条）。请输入分配给各项目的价格；各项目分别征税（第6条）。价格分配须反映交易的真实内容。",
+      apa_total_price: "已分配价格总额（所有已输入项目）",
+      apa_row_goodwill: "商誉／商号",
+      apa_row_plant: "厂房及机器／固定资产",
+      apa_row_receivables: "应收账款／应收款项",
+      apa_row_other: "其他应税业务资产",
+      apa_dutiable: "应税基础（应税资产总和）",
+      apa_row_stock: "贸易存货／库存——豁免（第4项豁免(a)）",
+      apa_row_ip: "知识产权转让——豁免（第32项豁免(d)）",
+      apa_row_property: "不动产——另行加盖印花（MOT）",
+      apa_row_shares: "股份——另行加盖印花（第32(b)项）",
+      apa_excluded_lbl: "除外",
+      apa_flat: "外国买方：商业／业务资产单一税率4%（第32(aa)项）",
+      apa_computed: "按应税基础计算的印花税",
+      apa_zero_row: "未输入应税资产",
+      apa_savings: "将存货／知识产权分配为豁免项目，节省 {x}",
+      n_apa_zero: "未输入应税资产，因此本协议不显示从价印花税。若协议实质上出售应税业务资产，LHDN可能据此评估印花税。",
+      n_apa_foreign: "外国买方或外国公司就商业及业务资产按单一税率4%缴税（第32(aa)项）。8%税率（第32(ab)项）仅适用于住宅产业。",
+      n_apa_exempt: "贸易存货根据第4项豁免(a)获豁免，出售知识产权的转让根据第32项豁免(d)获豁免，因此不计入应税基础。",
+      n_apa_stock_instrument: "若就贸易货物另行签署转让文书，LHDN的立场是该文书按第32(a)项从价征收。",
+      n_apa_separate: "不动产及股份不在本协议上征税。不动产转让请在“产业转让（MOT）”标签页计算，股份转让请在“股份转让”标签页计算。",
+      n_apa_substance: "价格分配须反映交易的真实内容。在Havi Logistics案中，由于价格实质上是为整个业务支付，联邦法院维持对全部对价征收的印花税；LHDN也可能自行计算商誉。",
+      n_apa_s213: "本协议按第21(1)条缴付从价印花税后，为履行该协议而随后签署的转让或让与文书，印花税为RM10（第21(3)条；LHDN指南）。",
+            mot_consideration: "购买价／对价（RM）", mot_market: "市场价值（RM）",
       mot_base_hint: "印花税按对价或市场价值两者中较高者计算。如只知道其中一项，请填写该项。",
       mot_buyer: "买方／受让人", buyer_citizen: "马来西亚公民", buyer_pr: "永久居民", buyer_local_co: "马来西亚公司",
       buyer_foreign: "外国人（非公民且非永久居民）或外国公司",
@@ -808,8 +1026,10 @@
   document.getElementById("langZh").addEventListener("click", function () { lang = "zh"; applyLang(); });
 
   /* ---------- tabs ---------- */
-  var TABS = ["mot", "loan", "tenancy", "shares"];
+  var TABS = ["mot", "loan", "tenancy", "shares", "apa"];
+  var TAB_ALIAS = { bta: "apa", asset: "apa", assets: "apa", business: "apa", "apa-bta": "apa" };
   function showTab(id) {
+    if (TAB_ALIAS[id]) id = TAB_ALIAS[id];
     if (TABS.indexOf(id) < 0) id = "mot";
     current = id;
     TABS.forEach(function (tab) {
@@ -872,6 +1092,15 @@
     }
     if (tab === "tenancy") {
       return S.calcTenancy({ rent: parseNumber(val("tenRent")), rentBasis: rentBasis(), term: val("tenTerm"), copies: parseNumber(val("tenCopies")) });
+    }
+    if (tab === "apa") {
+      return S.calcAPA({
+        buyer: val("apaBuyer"),
+        goodwill: parseNumber(val("apaGoodwill")), plant: parseNumber(val("apaPlant")),
+        receivables: parseNumber(val("apaReceivables")), other: parseNumber(val("apaOther")),
+        stock: parseNumber(val("apaStock")), ip: parseNumber(val("apaIp")),
+        property: parseNumber(val("apaProperty")), shares: parseNumber(val("apaShares"))
+      });
     }
     return S.calcShares({ consideration: parseNumber(val("shPrice")), value: parseNumber(val("shValue")) });
   }
@@ -961,6 +1190,27 @@
     return h;
   }
 
+  function renderAPA(res) {
+    var h = "", p = res.parts;
+    if (res.exempt + res.separate > 0) h += row(t("apa_total_price"), num(res.total), "", "");
+    [["goodwill", "apa_row_goodwill"], ["plant", "apa_row_plant"], ["receivables", "apa_row_receivables"], ["other", "apa_row_other"]].forEach(function (k) {
+      if (p[k[0]] > 0) h += row(t(k[1]), num(p[k[0]]), "", "");
+    });
+    h += row(t("apa_dutiable"), num(res.dutiable), "", "", "emph");
+    if (res.dutiable > 0) h += row(t("rounded"), num(res.vPrime), "", "");
+    res.rows.forEach(function (r) {
+      if (r.key === "tier") h += row(tierName(r), num(r.amount), t("per100", { r: r.ratePerUnit / 100, n: fmtSen(r.units * 100, false) }), fmtSen(r.duty));
+      else if (r.key === "flat") h += row(t("apa_flat"), num(r.vPrime), t("per100", { r: 4, n: fmtSen(r.units * 100, false) }), fmtSen(r.duty));
+    });
+    if (res.zeroBase) h += row(t("apa_zero_row"), "0", "", fmtSen(0));
+    if (res.minApplied) { h += row(t("apa_computed"), "", "", fmtSen(res.computedDuty)); h += row(t("min_row"), "", "", ""); }
+    [["stock", "apa_row_stock"], ["ip", "apa_row_ip"], ["property", "apa_row_property"], ["shares", "apa_row_shares"]].forEach(function (k) {
+      if (p[k[0]] > 0) h += row(t(k[1]), num(p[k[0]]), t("apa_excluded_lbl"), "0.00", "relief");
+    });
+    h += row(t("payable"), "", "", fmtSen(res.duty), "emph");
+    return h;
+  }
+
   function renderResult() {
     var box = document.getElementById("resultBody");
     if (!lastResult) { box.innerHTML = '<p class="placeholder">' + esc(t("placeholder")) + "</p>"; return; }
@@ -972,9 +1222,10 @@
     if (res.kind === "mot") body = renderMOT(res);
     else if (res.kind === "loan") body = renderLoan(res);
     else if (res.kind === "tenancy") body = renderTenancy(res);
+    else if (res.kind === "apa") body = renderAPA(res);
     else body = renderShares(res);
     var h = '<p class="primary-label">' + esc(t("total_label")) + '</p><p class="total">' + esc(rm(res.duty)) + "</p>";
-    if (res.savings > 0) h += '<span class="badge-save">' + esc(t("savings", { x: rm(res.savings) })) + "</span>";
+    if (res.savings > 0) h += '<span class="badge-save">' + esc(t(res.kind === "apa" ? "apa_savings" : "savings", { x: rm(res.savings) })) + "</span>";
     h += '<p class="item-line">' + esc(t("item_line", { item: res.item })) + "</p>";
     h += tableOpen() + body + "</tbody></table></div>";
     var notes = (res.notes || []).slice();
