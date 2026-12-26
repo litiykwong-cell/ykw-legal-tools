@@ -69,9 +69,10 @@
   var TOPICS=['CIPAA','Data Centres','Winding Up','Employment','Stamp Duty','数据中心'];
   function norm(s){return (s||'').toLowerCase().replace(/centers?/g,function(m){return m.replace('center','centre');}).replace(/[\u2018\u2019']/g,'').replace(/\s+/g,' ').trim();}
   function hay(a){return norm([a.title,a.category,(a.categories||[]).join(' '),a.keywords].join(' '));}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function absUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)?u:"https://ykwong.com.my"+(u.startsWith("/")?"":"/")+u;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function row(a){
-    return '<a class="row" role="listitem" target="_top" href="'+esc(a.url)+'" title="'+esc(a.title)+'">'+
+    return '<a class="row" role="listitem" target="_top" href="'+esc(absUrl(a.url))+'" title="'+esc(a.title)+'">'+
       '<span class="t"'+(a.lang==='zh'?' lang="zh-CN"':'')+'>'+esc(a.title)+'</span>'+
       (a.lang==='zh'?'<span class="lang">中文</span>':'')+
       '<span class="badge">'+esc(a.category)+'</span></a>';
