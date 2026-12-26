@@ -50,6 +50,19 @@
       .hero p {
         max-width: 52rem;
       }
+      /* SW-63: in embed mode the shell must size to its content, not the iframe viewport. */
+      html.ykw-embed,
+      html.ykw-embed body,
+      html.ykw-embed #root {
+        height: auto !important;
+        min-height: 0 !important;
+      }
+      html.ykw-embed .app-shell {
+        min-height: 0 !important;
+      }
+      .tool-frame {
+        overflow: hidden;
+      }
       @media (max-width: 560px) {
         .tabs {
           gap: 0.35rem;
@@ -144,6 +157,7 @@
         var shell = document.getElementById("shell");
         if (embed) {
           shell.className = "app-shell embed";
+          document.documentElement.className += " ykw-embed";
           var header = document.getElementById("siteHeader");
           var footer = document.getElementById("siteFooter");
           if (header) header.parentNode.removeChild(header);
@@ -202,7 +216,12 @@
           return Math.ceil(max);
         }
 
+        function isStampFrame(frame) {
+          return !!frame && frame.getAttribute("data-kind") === "standalone";
+        }
+
         function fit(frame) {
+          if (isStampFrame(frame) && frame.getAttribute("data-autoheight") === "1") return;
           try {
             var doc = frame.contentDocument;
             if (!doc || !doc.body) return;
@@ -219,6 +238,7 @@
         }
 
         function prepare(frame) {
+          if (!frame.getAttribute("scrolling")) frame.setAttribute("scrolling", "no");
           if (!frame.getAttribute("src")) {
             frame.setAttribute("src", frame.getAttribute("data-src"));
           }
@@ -285,6 +305,9 @@
           var frame = frameOf(id);
           prepare(frame);
           fit(frame);
+          requestChildHeight(frame);
+          scheduleHubHeight();
+          setTimeout(scheduleHubHeight, 350);
           if (updateUrl && window.history && history.replaceState) {
             var url = new URL(window.location.href);
             url.searchParams.set("tab", id);
@@ -304,16 +327,120 @@
           if (id) show(id, false);
         });
 
+        /* ---------- SW-63 auto-resize ---------- */
+        var GH_ORIGIN = "https://litiykwong-cell.github.io";
+
+        function trustedOrigin(origin) {
+          // GitHub Pages in production; same origin only for local testing over http(s).
+          if (origin === GH_ORIGIN) return true;
+          return origin === window.location.origin && /^https?:$/.test(window.location.protocol);
+        }
+
+        function applyChildHeight(frame, h) {
+          h = Number(h);
+          if (!isFinite(h) || h < 100 || h > 12000) return;
+          frame.setAttribute("data-autoheight", "1");
+          frame.setAttribute("scrolling", "no");
+          frame.style.overflow = "hidden";
+          var next = Math.ceil(h + 24) + "px";
+          if (frame.style.height !== next) frame.style.height = next;
+          scheduleHubHeight();
+        }
+
+        function hubContentHeight() {
+          var root = document.getElementById("shell") || document.body;
+          var rect = root.getBoundingClientRect();
+          var cs = window.getComputedStyle(root);
+          var mb = parseFloat(cs.marginBottom) || 0;
+          var top = rect.top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+          var h = top + rect.height + mb;
+          var bs = window.getComputedStyle(document.body);
+          h += (parseFloat(bs.paddingBottom) || 0) + (parseFloat(bs.borderBottomWidth) || 0);
+          return Math.ceil(h);
+        }
+
+        var lastHubHeight = -1;
+        var hubQueued = false;
+        function postHubHeight(force) {
+          if (window.parent === window) return;
+          var h = hubContentHeight();
+          if (!(h > 0)) return;
+          if (!force && lastHubHeight >= 0 && Math.abs(h - lastHubHeight) < 2) return;
+          lastHubHeight = h;
+          try {
+            window.parent.postMessage({ type: "ykw-iframe-height", source: "ykw-legal-tools", height: h }, "*");
+          } catch (e) {}
+        }
+        function scheduleHubHeight() {
+          if (window.parent === window) return;
+          if (hubQueued) return;
+          hubQueued = true;
+          var ran = false;
+          var run = function () {
+            if (ran) return;
+            ran = true;
+            hubQueued = false;
+            postHubHeight(false);
+          };
+          if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+          setTimeout(run, 60);
+        }
+
+        function requestChildHeight(frame) {
+          try {
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: "ykw-request-height" }, "*");
+          } catch (e) {}
+        }
+
         window.addEventListener("message", function (ev) {
-          if (!ev.data || ev.data.type !== "ykw-legal-tool-height") return;
+          var d = ev.data;
+          if (!d || typeof d !== "object") return;
+          if (d.type === "ykw-request-height" && ev.source === window.parent) {
+            postHubHeight(true);
+            return;
+          }
+          if (d.type === "ykw-iframe-height") {
+            if (!trustedOrigin(ev.origin)) return;
+            TABS.forEach(function (tab) {
+              var frame = frameOf(tab);
+              if (frame && frame.contentWindow === ev.source) applyChildHeight(frame, d.height);
+            });
+            return;
+          }
+          if (d.type !== "ykw-legal-tool-height") return;
           TABS.forEach(function (tab) {
             var frame = frameOf(tab);
             if (frame && frame.contentWindow === ev.source) fit(frame);
           });
+          scheduleHubHeight();
         });
 
         window.addEventListener("resize", function () {
           if (current) fit(frameOf(current));
+          scheduleHubHeight();
+        });
+        window.addEventListener("load", scheduleHubHeight);
+        document.addEventListener("click", function () {
+          setTimeout(scheduleHubHeight, 80);
+        });
+        if (window.ResizeObserver) {
+          var hubRo = new ResizeObserver(function () {
+            scheduleHubHeight();
+          });
+          hubRo.observe(document.getElementById("shell") || document.body);
+        }
+        TABS.forEach(function (tab) {
+          var f = frameOf(tab);
+          if (f) {
+            f.setAttribute("scrolling", "no");
+            f.addEventListener("load", function () {
+              requestChildHeight(f);
+              setTimeout(function () {
+                requestChildHeight(f);
+              }, 300);
+              scheduleHubHeight();
+            });
+          }
         });
 
         show(tabFromLocation(), false);
